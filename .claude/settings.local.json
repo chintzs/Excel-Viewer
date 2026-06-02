@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(New-Item -ItemType Directory -Path \"F:\\\\Excel Viewer\\\\css\", \"F:\\\\Excel Viewer\\\\js\" -Force)",
+      "Bash(Out-Null)",
+      "Bash(Write-Host \"Dirs created\")",
+      "PowerShell(Get-ChildItem \"F:\\\\Excel Viewer\" -Recurse | Select-Object FullName, @{N='Size';E={if\\($_.PSIsContainer\\){'[dir]'}else{\"$\\([math]::Round\\($_.Length/1KB,1\\)\\) KB\"}}})",
+      "PowerShell(Start-Process python -ArgumentList \"F:\\\\Excel Viewer\\\\server.py\" -WindowStyle Hidden)"
+    ]
+  },
+  {
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  }
+}
+}

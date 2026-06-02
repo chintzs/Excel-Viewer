@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel Viewer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── Top bar ─────────────────────────────────────────────────── -->
+<div id="topbar">
+  <div class="logo">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+      <rect width="22" height="22" rx="4" fill="rgba(255,255,255,.15)"/>
+      <path d="M5 6h12M5 11h12M5 16h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      <path d="M15 13l3 3-3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Excel Viewer
+  </div>
+  <span id="file-name" style="margin-left:8px;"></span>
+  <div class="spacer"></div>
+  <div id="file-info"></div>
+</div>
+
+<!-- ── Toolbar ─────────────────────────────────────────────────── -->
+<div id="toolbar">
+  <button class="toolbar-btn primary" id="btn-open">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+    </svg>
+    Open File
+  </button>
+
+  <div class="toolbar-sep"></div>
+
+  <button class="toolbar-btn" id="btn-zoom-out" title="Zoom out (Ctrl+-)">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/>
+    </svg>
+  </button>
+  <button class="toolbar-btn" id="btn-zoom-reset" title="Reset zoom (Ctrl+0)" style="min-width:48px;justify-content:center;font-family:var(--font-mono);font-size:11px">100%</button>
+  <button class="toolbar-btn" id="btn-zoom-in" title="Zoom in (Ctrl+=)">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+    </svg>
+  </button>
+  <button class="toolbar-btn" id="btn-fit" title="Fit to window">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+      <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+    </svg>
+    Fit
+  </button>
+
+
+  <div id="search-box">
+    <input id="search-input" type="text" placeholder="Search in sheet… (Ctrl+F)">
+    <span id="search-count"></span>
+    <button id="search-btn" title="Find next (Enter)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- ── Splash / drop zone ───────────────────────────────────────── -->
+<div id="splash">
+  <div id="drop-zone">
+    <div class="drop-icon">
+      <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+        <rect x="6" y="4" width="36" height="40" rx="4" fill="#217346" opacity=".12"/>
+        <rect x="6" y="4" width="36" height="40" rx="4" stroke="#217346" stroke-width="2"/>
+        <path d="M14 16h20M14 22h20M14 28h12" stroke="#217346" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="34" cy="34" r="8" fill="#217346"/>
+        <path d="M34 30v8M30 34h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h2>Drop your Excel file here</h2>
+    <p>Drag &amp; drop a spreadsheet or click to browse.<br>All processing happens locally — no data leaves your device.</p>
+    <div class="formats">
+      <span class="format-badge">.xlsx</span>
+      <span class="format-badge">.xls</span>
+      <span class="format-badge">.xlsm</span>
+      <span class="format-badge">.xlsb</span>
+      <span class="format-badge">.ods</span>
+      <span class="format-badge">.csv</span>
+    </div>
+    <button class="toolbar-btn primary" style="margin:0 auto;padding:9px 24px;font-size:13px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+      Browse files
+    </button>
+    <input type="file" id="file-input" accept=".xlsx,.xls,.xlsm,.xlsb,.ods,.csv">
+  </div>
+</div>
+
+<!-- ── Main viewer ──────────────────────────────────────────────── -->
+<div id="viewer">
+
+  <!-- Formula bar -->
+  <div id="formula-bar">
+    <div id="name-box"></div>
+    <div id="formula-icon"><i>fx</i></div>
+    <div id="formula-value"></div>
+  </div>
+
+  <!-- Sheet scrollable area -->
+  <div id="sheet-container">
+    <div id="sheet-wrapper">
+      <table id="excel-table"></table>
+    </div>
+  </div>
+
+  <!-- Sheet tabs -->
+  <div id="tab-bar"></div>
+
+</div>
+
+<!-- ── Status bar ───────────────────────────────────────────────── -->
+<div id="status-bar">
+  <span id="status-cell">Ready</span>
+  <div class="spacer"></div>
+  <span id="status-dims"></span>
+  <span>|</span>
+  <span id="status-zoom">100%</span>
+</div>
+
+<!-- ── Loading overlay ─────────────────────────────────────────── -->
+<div id="loading">
+  <div class="spinner"></div>
+  <p>Parsing spreadsheet…</p>
+</div>
+
+<!-- ── Toast ───────────────────────────────────────────────────── -->
+<div id="toast"></div>
+
+<!-- SheetJS — loaded locally (run setup.ps1 to download) -->
+<script src="js/xlsx.full.min.js"></script>
+<script src="js/viewer.js"></script>
+
+
+</body>
+</html>
